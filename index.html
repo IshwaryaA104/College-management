@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spire Hill College | Departments, Courses, Faculty, Students and Events</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Spire Hill College home">
+      <span class="crest" aria-hidden="true">SH</span>
+      <span><b>Spire Hill College</b><small>Arts, Science and Technology</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" aria-label="Main">
+      <a href="#departments">Departments</a>
+      <a href="#courses">Courses</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#students">Students</a>
+      <a href="#events">Events</a>
+      <a href="#campus">Campus</a>
+      <a href="#admissions" class="cta">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="since">Established 1998 &bull; Affiliated to State University</p>
+      <h1>A college where every department is open to explore.</h1>
+      <p class="lead">Browse our departments, find the right course, meet the faculty, see what is happening on campus and send an admission enquiry, all from one place.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#courses">Find a course</a>
+        <a class="btn outline" href="#events">See upcoming events</a>
+      </div>
+    </div>
+    <aside class="board" aria-labelledby="boardTitle">
+      <h2 id="boardTitle">Notice board</h2>
+      <ul id="notices"></ul>
+    </aside>
+  </div>
+</section>
+
+<section class="stats" aria-label="College at a glance">
+  <div class="wrap stat-row" id="stats"></div>
+</section>
+
+<main>
+  <!-- Departments -->
+  <section class="sec" id="departments">
+    <div class="wrap">
+      <div class="sec-head"><h2>Departments</h2><p>Six departments across engineering, science, business and humanities. Select one to see its courses and faculty.</p></div>
+      <div class="dept-grid" id="deptGrid"></div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="sec alt" id="courses">
+    <div class="wrap">
+      <div class="sec-head"><h2>Courses</h2><p>Undergraduate and postgraduate programmes with seats and yearly fees.</p></div>
+      <div class="filters">
+        <div class="field grow"><label for="cSearch">Search courses</label><input type="search" id="cSearch" placeholder="Course name or code"></div>
+        <div class="field"><label for="cDept">Department</label><select id="cDept"></select></div>
+        <div class="field"><label for="cLevel">Level</label>
+          <select id="cLevel"><option value="">All levels</option><option>UG</option><option>PG</option></select></div>
+      </div>
+      <p class="count" id="cCount" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Course</th><th>Department</th><th>Level</th><th>Duration</th><th class="num">Seats</th><th class="num">Fee per year</th></tr></thead>
+          <tbody id="cBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="cEmpty" hidden>No courses match. Clear the search or choose another department.</div>
+    </div>
+  </section>
+
+  <!-- Faculty -->
+  <section class="sec" id="faculty">
+    <div class="wrap">
+      <div class="sec-head"><h2>Faculty</h2><p>Teachers who lead our classrooms, labs and research groups.</p></div>
+      <div class="filters">
+        <div class="field grow"><label for="fSearch">Search faculty</label><input type="search" id="fSearch" placeholder="Name or area of expertise"></div>
+        <div class="field"><label for="fDept">Department</label><select id="fDept"></select></div>
+      </div>
+      <p class="count" id="fCount" aria-live="polite"></p>
+      <div class="fac-grid" id="facGrid"></div>
+      <div class="empty" id="fEmpty" hidden>No faculty match your search.</div>
+    </div>
+  </section>
+
+  <!-- Students -->
+  <section class="sec alt" id="students">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><h2>Students</h2><p>Student directory with search, filters and sorting.</p></div>
+        <button class="btn solid" id="addStudentBtn">Add student</button>
+      </div>
+      <div class="filters">
+        <div class="field grow"><label for="sSearch">Search students</label><input type="search" id="sSearch" placeholder="Name or roll number"></div>
+        <div class="field"><label for="sDept">Department</label><select id="sDept"></select></div>
+        <div class="field"><label for="sYear">Year</label>
+          <select id="sYear"><option value="">All years</option><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option></select></div>
+      </div>
+      <p class="count" id="sCount" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table class="sortable">
+          <thead><tr>
+            <th><button data-sort="roll">Roll no</button></th>
+            <th><button data-sort="name">Name</button></th>
+            <th><button data-sort="dept">Department</button></th>
+            <th><button data-sort="year">Year</button></th>
+            <th class="num"><button data-sort="cgpa">CGPA</button></th>
+            <th>Standing</th>
+          </tr></thead>
+          <tbody id="sBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="sEmpty" hidden>No students match your filters.</div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="sec" id="events">
+    <div class="wrap">
+      <div class="sec-head"><h2>Events</h2><p>Seminars, festivals and sports days. Register for any upcoming event.</p></div>
+      <div class="filters">
+        <div class="tabs" role="group" aria-label="Event timing">
+          <button class="tab" data-tab="upcoming" aria-pressed="true">Upcoming</button>
+          <button class="tab" data-tab="past" aria-pressed="false">Past</button>
+          <button class="tab" data-tab="all" aria-pressed="false">All</button>
+        </div>
+        <div class="field"><label for="eCat">Category</label><select id="eCat"></select></div>
+      </div>
+      <div class="ev-list" id="evList"></div>
+      <div class="empty" id="eEmpty" hidden>No events in this view.</div>
+    </div>
+  </section>
+
+  <!-- Campus -->
+  <section class="sec alt" id="campus">
+    <div class="wrap">
+      <div class="sec-head"><h2>Campus and facilities</h2><p>What students can use from the first day.</p></div>
+      <div class="facts" id="facilities"></div>
+    </div>
+  </section>
+
+  <!-- Admissions -->
+  <section class="sec" id="admissions">
+    <div class="wrap adm-grid">
+      <div>
+        <h2>Admission enquiry</h2>
+        <p class="adm-text">Tell us which course you are interested in. The admissions office replies within two working days.</p>
+        <dl class="contact">
+          <div><dt>Address</dt><dd>Spire Hill Road, Kochi, Kerala 682030</dd></div>
+          <div><dt>Phone</dt><dd>+91 484 555 0142</dd></div>
+          <div><dt>Email</dt><dd>admissions@spirehill.example</dd></div>
+          <div><dt>Office hours</dt><dd>Monday to Friday, 9:00 AM to 4:30 PM</dd></div>
+        </dl>
+      </div>
+      <form id="enqForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="eqName">Full name</label><input type="text" id="eqName" autocomplete="name"><div class="err" data-err="eqName"></div></div>
+          <div class="field"><label for="eqEmail">Email</label><input type="email" id="eqEmail" autocomplete="email"><div class="err" data-err="eqEmail"></div></div>
+          <div class="field"><label for="eqPhone">Phone (10 digits)</label><input type="tel" id="eqPhone" inputmode="numeric" autocomplete="tel"><div class="err" data-err="eqPhone"></div></div>
+          <div class="field"><label for="eqCourse">Course</label><select id="eqCourse"></select><div class="err" data-err="eqCourse"></div></div>
+          <div class="field full"><label for="eqMsg">Message (optional)</label><textarea id="eqMsg" maxlength="300"></textarea></div>
+        </div>
+        <button type="submit" class="btn solid">Send enquiry</button>
+        <div class="success" id="enqOk" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Spire Hill College. Frontend project for SpireX Foundation.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<!-- Department dialog -->
+<dialog id="deptDlg" aria-labelledby="ddTitle"><div class="dlg" id="deptBody"></div></dialog>
+
+<!-- Add student dialog -->
+<dialog id="stuDlg" aria-labelledby="sdTitle">
+  <div class="dlg">
+    <div class="dlg-head"><h3 id="sdTitle">Add a student</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+    <form id="stuForm" novalidate>
+      <div class="form-grid">
+        <div class="field full"><label for="nsName">Full name</label><input type="text" id="nsName"><div class="err" data-err="nsName"></div></div>
+        <div class="field full"><label for="nsEmail">College email</label><input type="email" id="nsEmail"><div class="err" data-err="nsEmail"></div></div>
+        <div class="field"><label for="nsDept">Department</label><select id="nsDept"></select></div>
+        <div class="field"><label for="nsYear">Year</label>
+          <select id="nsYear"><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option></select></div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn outline-dark" data-close>Cancel</button>
+        <button type="submit" class="btn solid">Add student</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
